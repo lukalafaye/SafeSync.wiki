@@ -51,7 +51,7 @@ $ systemsetup -setremotelogin on
 ```
 
 - Install Cyberduck
-Head over to [https://cyberduck.io](https://web.archive.org/web/20201121043522/https://cyberduck.io/) and download the mac version. Run the installer and copy the cyberduck app in the Applications folder using Finder.
+Head over to [https://cyberduck.io](https://cyberduck.io/) and download the mac version. Run the installer and copy the cyberduck app in the Applications folder using Finder.
 
 - Install Qt
 ```
@@ -60,7 +60,7 @@ brew install qt
 
 ## Setting up an SSH key (Mac OS and Debian based distributions)
 
-Create the key: [Github Documentation](https://web.archive.org/web/20201121043522/https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+Create the key: [Github Documentation](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 
 Upload the id_rsa.pub content in authorized_keys by replacing username and hostname in the following command:
 
@@ -80,7 +80,7 @@ $ logout
 1. Download the latest [release](https://web.archive.org/web/20201121043522/https://github.com/aeternesatiatus/SafeSync/releases) and extract.
 2. Open up a terminal and create a new folder in Documents
 3. Run qmake /path/to/src/safesync.pro
-4. Edit the created Makefile and change the line CXXFLAGS = -m64 -pipe -O2 -Wall -W -D_REENTRANT -fPIC $(DEFINES) to CXXFLAGS = -std=c++11 -m64 -pipe -O2 -Wall -W -D_REENTRANT -fPIC $(DEFINES)
+4. Edit the created Makefile and change the line `CXXFLAGS = -m64 -pipe -O2 -Wall -W -D_REENTRANT -fPIC $(DEFINES)` to `CXXFLAGS = -std=c++11 -m64 -pipe -O2 -Wall -W -D_REENTRANT -fPIC $(DEFINES)`
 5. Run make
 6. Run chmod +x safesync
 7. Double click the safesyncexecutable to launch the app
