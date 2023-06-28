@@ -94,8 +94,7 @@ drwxrwxr-x 2 luka luka 4096 12 mai 15:21 .
 drwxrwxr-x 4 luka luka 4096 12 mai 15:21 ..
 -rw-rw-r-- 1 luka luka 2 12 mai 15:21 a.txt
 -rw-rw-r-- 1 luka luka 2 12 mai 15:21 b.txt
-
-
+```
 
 Nous pouvons voir deux emplacements pour a.txt et b.txt à l'intérieur du dossier de sauvegarde.
 
