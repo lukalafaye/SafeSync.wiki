@@ -1,36 +1,36 @@
-# Server configuration
+# Configuration du serveur
 
-## Installation of requirements
+## Installation des dépendances
 
-- Update and upgrade your apt package repository cache
+- Mettez à jour et améliorez votre cache de dépôt de paquets apt
 ```
 $ sudo apt-get update
 $ sudo apt-get upgrade
 ```
 
-- Install rsync
+- Installez rsync
 ```
 $ sudo apt-get install rsync
 ```
 
-- Install OpenSSH server package
+- Installez le paquet du serveur OpenSSH
 ```
 $ sudo apt-get install openssh-server
 ```
 
-The default behavior for OpenSSH server is that it starts automatically as soon as it is installed. Check if OpenSSH is running with: systemctl status ssh. If OpenSSH server is not running, you can run the following command to start it: systemctl start ssh.
+Le comportement par défaut du serveur OpenSSH est de démarrer automatiquement dès son installation. Vérifiez si OpenSSH est en cours d'exécution avec la commande : systemctl status ssh. Si le serveur OpenSSH ne fonctionne pas, vous pouvez lancer la commande suivante pour le démarrer : systemctl start ssh.
 
-Finally, update your apt package repository with apt-get udpdate.
+Enfin, mettez à jour votre cache de paquets apt avec apt-get udpdate.
 
-## Server Setup
+## Configuration du serveur
 
-- Create a bash script used to handle the DailyBackup folder content
-Run nano $HOME/safesync.sh or use another CLI text editor to create the file. Paste the following content and save with ctrl+x y enter.
+- Créez un script bash utilisé pour gérer le contenu du dossier DailyBackup
+Exécutez nano $HOME/safesync.sh ou utilisez un autre éditeur de texte en ligne de commande pour créer le fichier. Collez le contenu suivant et enregistrez avec ctrl+x y entrée.
 
 ```bash
 #! /bin/bash
-BACKUP=/home/user/BACKUP # You have to edit this path
-DAILY_BACKUP=/home/user/DAILY_BACKUP # You have to edit this path
+BACKUP=/home/user/BACKUP # Vous devez modifier ce chemin
+DAILY_BACKUP=/home/user/DAILY_BACKUP # Vous devez modifier ce chemin
 
 YEAR=$(date +"%Y")
 NB_WEEKS=52
@@ -60,28 +60,28 @@ cp -al ${BACKUP}/${yesterdayDate}/ /${BACKUP}/${currentDate}/
 cp --remove-destination -u ${DAILY_BACKUP}/${yesterdayDate}/* ${BACKUP}/${currentDate}`
 ```
 
-Finally, change the script file permissions so that it can be executed later on by running: chmod u+x $HOME/safesync.sh
+Enfin, modifiez les permissions du fichier de script pour qu'il puisse être exécuté ultérieurement en exécutant : chmod u+x $HOME/safesync.sh
 
-- Create the systemd timer and service files to execute the script every day at 3 AM:
-Run sudo nano /etc/systemd/system/safesync.service to create the systemd service. Paste the following content and save with ctrl+x y enter. Make sure to change YOUR-USERNAME.
+- Créez les fichiers de service et de minuterie systemd pour exécuter le script tous les jours à 3 heures du matin :
+Exécutez sudo nano /etc/systemd/system/safesync.service pour créer le service systemd. Collez le contenu suivant et enregistrez avec ctrl+x y entrée. Assurez-vous de modifier VOTRE-NOM-D'UTILISATEUR.
 
 ```
 [Unit]
-Description=SafeSync Daily Backup Service
+Description=Service de sauvegarde quotidienne SafeSync
 
 [Service]
 Type=simple
-ExecStart=/bin/bash /home/YOUR-USERNAME/safesync.sh
+ExecStart=/bin/bash /home/VOTRE-NOM-D'UTILISATEUR/safesync.sh
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-Run sudo nano /etc/systemd/system/safesync.timer to create the systemd timer. Paste the following content and save with ctrl+x y enter.
+Exécutez sudo nano /etc/systemd/system/safesync.timer pour créer la minuterie systemd. Collez le contenu suivant et enregistrez avec ctrl+x y entrée.
 
 ```
 [Unit]
-Description=SafeSync Daily Backup Timer
+Description=Minuterie de sauvegarde quotidienne SafeSync
 
 [Timer]
 OnCalendar=*-*-* 03:00:00
@@ -91,9 +91,10 @@ Unit=safesync.service
 WantedBy=multi-user.target
 ```
 
-Finally, activate the timer on boot and start it with sudo systemctl enable safesync.timer && sudo systemctl start safesync.timer
+Enfin, activez la minuterie au démarrage et démarrez-la avec sudo systemctl enable safesync.timer && sudo systemctl start safesync.timer
 
-- Create SSH folder and make sure that your home directory permissions are correctly setup
+- Créez le dossier SSH et assurez-vous que les permissions de votre répertoire personnel sont correctement configurées
+
 ```
 $ mkdir ~/.ssh
 $ chmod 700 ~/.ssh
