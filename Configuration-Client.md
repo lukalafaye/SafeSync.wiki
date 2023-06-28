@@ -77,7 +77,7 @@ $ logout
 
 ## Install SafeSync client's software
 
-1. Download the latest [release](https://web.archive.org/web/20201121043522/https://github.com/aeternesatiatus/SafeSync/releases) and extract.
+1. Download the latest [release](https://github.com/lukalafaye/SafeSync/releases) and extract.
 2. Open up a terminal and create a new folder in Documents
 3. Run qmake /path/to/src/safesync.pro
 4. Edit the created Makefile and change the line `CXXFLAGS = -m64 -pipe -O2 -Wall -W -D_REENTRANT -fPIC $(DEFINES)` to `CXXFLAGS = -std=c++11 -m64 -pipe -O2 -Wall -W -D_REENTRANT -fPIC $(DEFINES)`
